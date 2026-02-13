@@ -1,0 +1,376 @@
+{
+  "info": {
+    "name": "Express MongoDB Sessions API",
+    "description": "Collection pour tester l'API Express + MongoDB + Mongoose avec authentification par sessions",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Accueil API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [""]
+            },
+            "description": "Vérifie que l'API est en ligne"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin Auth",
+      "item": [
+        {
+          "name": "Signup Admin (Premier)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Super Admin\",\n  \"email\": \"admin@test.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/signup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "signup"]
+            },
+            "description": "Crée le premier admin (aucune auth requise si base vide)"
+          },
+          "response": []
+        },
+        {
+          "name": "Signin Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/signin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "signin"]
+            },
+            "description": "Connecte un admin et crée une session. Le cookie de session est automatiquement stocké."
+          },
+          "response": []
+        },
+        {
+          "name": "Logout Admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/admins/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "logout"]
+            },
+            "description": "Déconnecte l'admin et détruit la session côté serveur"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin Management",
+      "item": [
+        {
+          "name": "Get All Admins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/admins/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", ""]
+            },
+            "description": "Liste tous les admins (auth requise)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/admins/{{admin_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "{{admin_id}}"]
+            },
+            "description": "Récupère un admin par son ID MongoDB"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Admin (Auth Required)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Nouvel Admin\",\n  \"email\": \"nouveau@test.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/signup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "signup"]
+            },
+            "description": "Crée un nouvel admin (nécessite une session active)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Admin",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Admin Modifié\",\n  \"pass\": \"nouveaumdp456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/{{admin_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "{{admin_id}}"]
+            },
+            "description": "Modifie un admin existant"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Admin",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/admins/{{admin_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "{{admin_id}}"]
+            },
+            "description": "Supprime un admin"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Student Management",
+      "item": [
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/students/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", ""]
+            },
+            "description": "Liste tous les étudiants (auth requise)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/students/{{student_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", "{{student_id}}"]
+            },
+            "description": "Récupère un étudiant par son ID MongoDB"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Marie\",\n  \"email\": \"marie.dupont@example.com\",\n  \"annee\": 2024\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/students/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", ""]
+            },
+            "description": "Crée un nouvel étudiant"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Dupont Modifié\",\n  \"annee\": 2025\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/students/{{student_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", "{{student_id}}"]
+            },
+            "description": "Modifie un étudiant existant"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/students/{{student_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", "{{student_id}}"]
+            },
+            "description": "Supprime un étudiant"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Tests",
+      "item": [
+        {
+          "name": "Access Protected Route Without Auth",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/students/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", ""]
+            },
+            "description": "Doit retourner 401 car aucune session active"
+          },
+          "response": []
+        },
+        {
+          "name": "Signin With Wrong Credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"inconnu@test.com\",\n  \"pass\": \"mauvaismdp\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/signin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "signin"]
+            },
+            "description": "Doit retourner 401 avec message d'erreur"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Active la gestion des cookies pour les sessions"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "admin_id",
+      "value": "",
+      "description": "ID MongoDB de l'admin (récupéré après création)"
+    },
+    {
+      "key": "student_id",
+      "value": "",
+      "description": "ID MongoDB de l'étudiant (récupéré après création)"
+    }
+  ]
+}
